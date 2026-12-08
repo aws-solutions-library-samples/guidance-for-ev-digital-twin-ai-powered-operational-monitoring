@@ -357,7 +357,7 @@ const Invertor = () => {
       } else if (voltageIssues || efficiencyIssues || temperatureIssues) {
         summary = 'Inverter maintenance needs detected that should be addressed soon. ';
       } else {
-        summary = 'Claude reports your inverter is in good condition with routine maintenance recommended. ';
+        summary = 'The AI reports your inverter is in good condition with routine maintenance recommended. ';
       }
       
       // Second sentence - specific findings
@@ -374,7 +374,7 @@ const Invertor = () => {
       
       return summary;
     } catch (error) {
-      return 'Claude has analyzed your inverter condition and provided maintenance recommendations based on current power electronics data.';
+      return 'The AI has analyzed your inverter condition and provided maintenance recommendations based on current power electronics data.';
     }
   };
 
@@ -543,7 +543,7 @@ const Invertor = () => {
       const citations = extractCitations(response);
 
       // Determine source and status based on analysis result
-      let sourceInfo = "AgentCore Claude Sonnet 4.5";
+      let sourceInfo = "AgentCore GenAI";
       if (analysisResult.fromCache) {
         sourceInfo += analysisResult.stale ? " (Cached - Stale)" : " (Cached)";
       }
@@ -1808,7 +1808,7 @@ const Invertor = () => {
                       <div style={{ fontSize: '11px', color: genAiAnalysis.error ? '#ff6b6b' : genAiAnalysis.fromCache ? '#ffa500' : '#00ff88', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <span>{genAiAnalysis.error ? '🛡️' : genAiAnalysis.fromCache ? '💾' : '🤖'}</span> 
                         {genAiAnalysis.error ? 'Enhanced Fallback' : 
-                         genAiAnalysis.fromCache ? 'Claude (Cached)' : 'Claude Sonnet 4.5'}
+                         genAiAnalysis.fromCache ? 'GenAI (Cached)' : 'GenAI'}
                       </div>
                     )}
                   </div>
@@ -1819,7 +1819,7 @@ const Invertor = () => {
                         genAiAnalysis.error_message :
                         ''
                       ) :
-                      'AI-powered inverter optimization. Click "Analyze" to get Claude Sonnet 4.5 recommendations for current inverter condition.'
+                      'AI-powered inverter optimization. Click "Analyze" to get AI-generated recommendations for current inverter condition.'
                     }
                   </p>
                   
@@ -1830,7 +1830,7 @@ const Invertor = () => {
                         🔍 Analysis Summary
                       </div>
                       <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.9)', marginTop: '6px' }}>
-                        Inverter analysis by Claude Sonnet 4.5. Status: {genAiAnalysis.overall_status} | Risk: {genAiAnalysis.risk_level}
+                        Inverter analysis by GenAI. Status: {genAiAnalysis.overall_status} | Risk: {genAiAnalysis.risk_level}
                       </div>
                     </div>
                   )}
@@ -2041,7 +2041,7 @@ const Invertor = () => {
                 📋 Full Inverter Analysis
               </h2>
               <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.6)' }}>
-                Powered by Claude Sonnet 4.5 via AWS Bedrock AgentCore
+                Powered by Generative AI via AWS Bedrock AgentCore
               </div>
             </div>
             

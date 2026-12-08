@@ -334,11 +334,11 @@ const Motor = () => {
       
       // First sentence - overall condition
       if (criticalIssues) {
-        summary = 'Claude has identified critical motor conditions requiring immediate attention. ';
+        summary = 'The AI has identified critical motor conditions requiring immediate attention. ';
       } else if (tempIssues || oilIssues || performanceIssues) {
-        summary = 'Claude has detected motor maintenance needs that should be addressed soon. ';
+        summary = 'The AI has detected motor maintenance needs that should be addressed soon. ';
       } else {
-        summary = 'Claude reports your motor is in good condition with routine maintenance recommended. ';
+        summary = 'The AI reports your motor is in good condition with routine maintenance recommended. ';
       }
       
       // Second sentence - specific findings
@@ -355,7 +355,7 @@ const Motor = () => {
       
       return summary;
     } catch (error) {
-      return 'Claude has analyzed your motor condition and provided maintenance recommendations based on current performance data.';
+      return 'The AI has analyzed your motor condition and provided maintenance recommendations based on current performance data.';
     }
   };
 
@@ -576,7 +576,7 @@ const Motor = () => {
       const citations = extractCitations(response);
       
       // Determine source and status based on analysis result
-      let sourceInfo = "AgentCore Claude Sonnet 4.5";
+      let sourceInfo = "AgentCore GenAI";
       if (analysisResult.fromCache) {
         sourceInfo += analysisResult.stale ? " (Cached - Stale)" : " (Cached)";
       }
@@ -1602,7 +1602,7 @@ const Motor = () => {
                         <div style={{ fontSize: '11px', color: genAiAnalysis.error ? '#ff6b6b' : genAiAnalysis.fromCache ? '#ffa500' : '#00ff88', display: 'flex', alignItems: 'center', gap: '4px' }}>
                           <span>{genAiAnalysis.error ? '🛡️' : genAiAnalysis.fromCache ? '💾' : '🤖'}</span> 
                           {genAiAnalysis.error ? 'Enhanced Fallback' : 
-                           genAiAnalysis.fromCache ? 'Claude (Cached)' : 'Claude Sonnet 4.5'}
+                           genAiAnalysis.fromCache ? 'GenAI (Cached)' : 'GenAI'}
                         </div>
                       )}
                     </div>
@@ -1613,7 +1613,7 @@ const Motor = () => {
                           genAiAnalysis.error_message :
                           ''
                         ) :
-                        'AI-powered motor optimization. Click "Analyze" to get Claude Sonnet 4.5 recommendations for current motor condition.'
+                        'AI-powered motor optimization. Click "Analyze" to get AI-generated recommendations for current motor condition.'
                       }
                     </p>
                     
@@ -1624,7 +1624,7 @@ const Motor = () => {
                           🔍 Analysis Summary
                         </div>
                         <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.9)', marginTop: '6px' }}>
-                          Motor analysis by Claude Sonnet 4.5. Status: {genAiAnalysis.overall_status} | Risk: {genAiAnalysis.risk_level}
+                          Motor analysis by GenAI. Status: {genAiAnalysis.overall_status} | Risk: {genAiAnalysis.risk_level}
                         </div>
                       </div>
                     )}
@@ -1844,7 +1844,7 @@ const Motor = () => {
                 📋 Full Motor Analysis
               </h2>
               <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.6)' }}>
-                Powered by Claude Sonnet 4.5 via AWS Bedrock AgentCore
+                Powered by Generative AI via AWS Bedrock AgentCore
               </div>
             </div>
             
