@@ -10,6 +10,8 @@
 #   MEMORY_ID                  - AgentCore Memory ID (e.g., vehicle_maintenance_agent_mem-XXXX)
 #   AGENT_RUNTIME_ID           - AgentCore Runtime ID for "Update Hosting" instructions
 #                                (e.g., vehicle_maintenance_agent-XXXX)
+#   BEDROCK_MODEL_ID           - Bedrock model / inference profile ID (must be ACTIVE, not Legacy)
+#                                (e.g., global.anthropic.claude-sonnet-4-6)
 #   AWS_REGION                 - AWS region (default: us-east-1)
 #   EXPECTED_ACCOUNT_ID        - (Optional) Expected AWS account ID for safety check
 #
@@ -34,6 +36,7 @@ GUARDRAIL_ID="${GUARDRAIL_ID:?GUARDRAIL_ID env var must be set}"
 GUARDRAIL_VERSION="${GUARDRAIL_VERSION:-1}"
 MEMORY_ID="${MEMORY_ID:?MEMORY_ID env var must be set}"
 AGENT_RUNTIME_ID="${AGENT_RUNTIME_ID:?AGENT_RUNTIME_ID env var must be set}"
+BEDROCK_MODEL_ID="${BEDROCK_MODEL_ID:?BEDROCK_MODEL_ID env var must be set (e.g., global.anthropic.claude-sonnet-4-6)}"
 AWS_REGION="${AWS_REGION:-us-east-1}"
 
 # Get account ID
@@ -60,6 +63,7 @@ echo "   GUARDRAIL_ID: $GUARDRAIL_ID"
 echo "   GUARDRAIL_VERSION: $GUARDRAIL_VERSION"
 echo "   MEMORY_ID: $MEMORY_ID"
 echo "   AGENT_RUNTIME_ID: $AGENT_RUNTIME_ID"
+echo "   BEDROCK_MODEL_ID: $BEDROCK_MODEL_ID"
 echo "   AWS_REGION: $AWS_REGION"
 
 # Login to ECR
@@ -77,6 +81,7 @@ docker buildx build --platform linux/arm64 \
   --build-arg BEDROCK_GUARDRAIL_ID="$GUARDRAIL_ID" \
   --build-arg BEDROCK_GUARDRAIL_VERSION="$GUARDRAIL_VERSION" \
   --build-arg AGENTCORE_MEMORY_ID="$MEMORY_ID" \
+  --build-arg BEDROCK_MODEL_ID="$BEDROCK_MODEL_ID" \
   -t bedrock-agentcore-vehicle_maintenance_agent:latest .
 
 # Tag for ECR

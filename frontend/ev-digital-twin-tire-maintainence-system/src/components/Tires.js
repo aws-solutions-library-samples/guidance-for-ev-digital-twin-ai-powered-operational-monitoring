@@ -450,7 +450,7 @@ const TiresPage = () => {
       const citations = extractCitations(response);
 
       // Determine source and status based on analysis result
-      let sourceInfo = "AgentCore Claude Sonnet 4.5";
+      let sourceInfo = "AgentCore GenAI";
       if (analysisResult.fromCache) {
         sourceInfo += analysisResult.stale ? " (Cached - Stale)" : " (Cached)";
       }
@@ -672,11 +672,11 @@ const TiresPage = () => {
       
       // First sentence - overall condition
       if (criticalIssues) {
-        summary = 'Claude has identified critical tire conditions requiring immediate attention. ';
+        summary = 'The AI has identified critical tire conditions requiring immediate attention. ';
       } else if (pressureIssues || treadIssues) {
-        summary = 'Claude has detected tire maintenance needs that should be addressed soon. ';
+        summary = 'The AI has detected tire maintenance needs that should be addressed soon. ';
       } else {
-        summary = 'Claude reports your tires are in good condition with routine maintenance recommended. ';
+        summary = 'The AI reports your tires are in good condition with routine maintenance recommended. ';
       }
       
       // Second sentence - specific findings
@@ -693,7 +693,7 @@ const TiresPage = () => {
       
       return summary;
     } catch (error) {
-      return 'Claude has analyzed your tire condition and provided maintenance recommendations based on current vehicle data.';
+      return 'The AI has analyzed your tire condition and provided maintenance recommendations based on current vehicle data.';
     }
   };
 
@@ -1907,7 +1907,7 @@ const TiresPage = () => {
                       <div style={{ fontSize: '11px', color: genAiAnalysis.error ? '#ff6b6b' : genAiAnalysis.fromCache ? '#ffa500' : '#00ff88', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <span>{genAiAnalysis.error ? '🛡️' : genAiAnalysis.fromCache ? '💾' : '🤖'}</span> 
                         {genAiAnalysis.error ? 'Enhanced Fallback' : 
-                         genAiAnalysis.fromCache ? 'Claude (Cached)' : 'Claude Sonnet 4.5'}
+                         genAiAnalysis.fromCache ? 'GenAI (Cached)' : 'GenAI'}
                       </div>
                     )}
                   </div>
@@ -1918,7 +1918,7 @@ const TiresPage = () => {
                         genAiAnalysis.error_message :
                         ''
                       ) :
-                      'AI-powered tire optimization. Click "Analyze" to get Claude Sonnet 4.5 recommendations for current tire condition.'
+                      'AI-powered tire optimization. Click "Analyze" to get AI-generated recommendations for current tire condition.'
                     }
                   </p>
                   
@@ -1929,7 +1929,7 @@ const TiresPage = () => {
                         🔍 Analysis Summary
                       </div>
                       <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.9)', marginTop: '6px' }}>
-                        Tire analysis by Claude Sonnet 4.5. Status: {createTireUIPageSummary().status.toUpperCase()} | Risk: {createTireUIPageSummary().status === 'critical' ? 'HIGH' : createTireUIPageSummary().status === 'warning' ? 'MEDIUM' : 'LOW'}
+                        Tire analysis by GenAI. Status: {createTireUIPageSummary().status.toUpperCase()} | Risk: {createTireUIPageSummary().status === 'critical' ? 'HIGH' : createTireUIPageSummary().status === 'warning' ? 'MEDIUM' : 'LOW'}
                       </div>
                     </div>
                   )}
@@ -2129,7 +2129,7 @@ const TiresPage = () => {
             
             <div style={{ marginBottom: '20px' }}>
               <h2 style={{ color: '#00ff88', margin: '0 0 8px 0', fontSize: '20px' }}>
-                📋 Full Analysis from Claude Sonnet 4.5
+                📋 Full Analysis from GenAI
               </h2>
               <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.7)' }}>
                 Complete tire analysis and recommendations

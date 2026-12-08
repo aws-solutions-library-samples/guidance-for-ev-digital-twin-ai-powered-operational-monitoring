@@ -7,6 +7,7 @@ ARG AGENTCORE_MEMORY_ID=""
 ARG BROWSER_TOOL_ID=""
 ARG BEDROCK_GUARDRAIL_ID=""
 ARG BEDROCK_GUARDRAIL_VERSION=""
+ARG BEDROCK_MODEL_ID=""
 
 # Set working directory
 WORKDIR /app
@@ -78,6 +79,13 @@ ENV AGENTCORE_MEMORY_ID=${AGENTCORE_MEMORY_ID:-}
 # Pass as build arg: docker build --build-arg BROWSER_TOOL_ID=YOUR_TOOL_ID .
 # Or set at runtime: docker run -e BROWSER_TOOL_ID=YOUR_TOOL_ID ...
 ENV BROWSER_TOOL_ID=${BROWSER_TOOL_ID:-}
+
+# BEDROCK_MODEL_ID - Required. The agent refuses to start without it.
+# Use an ACTIVE model/inference profile, e.g. global.anthropic.claude-sonnet-4-6
+# (Legacy models are blocked by Bedrock after 30 days of non-use)
+# Pass as build arg: docker build --build-arg BEDROCK_MODEL_ID=YOUR_MODEL_ID .
+# Or set at runtime: docker run -e BEDROCK_MODEL_ID=YOUR_MODEL_ID ...
+ENV BEDROCK_MODEL_ID=${BEDROCK_MODEL_ID:-}
 
 # Expose port (AgentCore Runtime uses 8000 to match ALB configuration)
 EXPOSE 8000
